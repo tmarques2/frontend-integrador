@@ -3,14 +3,15 @@
 import { computed } from 'vue'
 import {
     LayoutDashboard,
-    FlaskConical,
     ClipboardList,
+    FlaskConical,
     Users,
     LogOut
 } from 'lucide-vue-next'
 
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../store/auth';
+import atlasLabLogo from '../assets/images/logo-atlaslab-semfundo.png'
 const router = useRouter()
 const authStore = useAuthStore()
 const isAdmin = computed(() => authStore.currentUser?.cargo === 'ADM')
@@ -40,8 +41,13 @@ defineProps({
         <!-- Identidade visual da aplicação no topo da Sidebar. -->
         <div :class="open ? 'px-6 py-8' : 'px-3 py-8'">
             <div :class="['flex items-center', open ? 'gap-3' : 'justify-center']">
-                <FlaskConical :size="38" />
-                <span v-if="open" class="text-2xl font-semibold">AtlasLab</span>
+                <img
+                    v-if="open"
+                    :src="atlasLabLogo"
+                    alt="AtlasLab"
+                    class="h-16 w-full -translate-x-2 object-cover object-[center_46%]"
+                />
+                <FlaskConical v-else :size="38" aria-label="AtlasLab" />
             </div>
         </div>
 
